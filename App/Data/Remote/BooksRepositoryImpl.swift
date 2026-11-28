@@ -1,54 +1,13 @@
+import Foundation
+import SwiftData
+
 final class BookRepositoryImpl: BookRepository {
     
-    func getBooks() -> [Book] {
-        let placeholderBooks = [
-            Book(
-                id: 123,
-                title: "My book title",
-                authors: [
-                    Author(
-                        name: "Author Name",
-                        birthYear: 1950,
-                        deathYear: 2000
-                    )
-                ],
-                summary: "Lorem ipsum sit dolor amet.",
-                subjects: ["Subject"],
-                languages: [ "EN-GR"],
-                downloadCount: 1000
-            ),
-            Book(
-                id: 234,
-                title: "My book title",
-                authors: [
-                    Author(
-                        name: "Author Name",
-                        birthYear: 1950,
-                        deathYear: 2000
-                    )
-                ],
-                summary: "Lorem ipsum sit dolor amet.",
-                subjects: ["Subject"],
-                languages: [ "EN-GR"],
-                downloadCount: 1000
-            ),
-            Book(
-                id: 345,
-                title: "My book title",
-                authors: [
-                    Author(
-                        name: "Author Name",
-                        birthYear: 1950,
-                        deathYear: 2000
-                    )
-                ],
-                summary: "Lorem ipsum sit dolor amet.",
-                subjects: ["Subject"],
-                languages: [ "EN-GR"],
-                downloadCount: 1000
-            )
-        ]
-        
-        return placeholderBooks
+    func getBooks() async throws -> [Book] {
+        let url = URL(string: "https://gutendex.com/books")!
+        let (data, _) = try await URLSession.shared.data(from: url)
+        let response = try JSONDecoder().decode(BookResponseDto.self, from: data)
+        let domainModels = response.results.map { $0.toBook()}
+        return domainModels
     }
 }

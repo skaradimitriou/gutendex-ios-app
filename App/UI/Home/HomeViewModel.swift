@@ -15,10 +15,13 @@ final class BooksViewModel: ObservableObject {
     }
     
     func loadBooks() async {
-        do {
-            books = bookRepository.getBooks()
-        } catch {
-            // handle error later on
+        Task {
+            do {
+                books = try await bookRepository.getBooks()
+                print("Number of books: \(books.count)")
+            } catch {
+                print("Error: \(error)")
+            }
         }
     }
 }

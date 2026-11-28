@@ -1,3 +1,3 @@
 protocol BookRepository {
-    func getBooks() -> [Book]
+    func getBooks() async throws -> [Book]
 }
