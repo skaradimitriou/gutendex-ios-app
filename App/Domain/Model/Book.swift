@@ -1,0 +1,10 @@
+struct Book : Identifiable {
+    
+    let id: Int
+    let title: String
+    let authors: [Author]
+    let summary: String
+    let subjects: [String]
+    let languages: [String]
+    let downloadCount: Int
+}
