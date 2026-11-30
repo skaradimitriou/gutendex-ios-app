@@ -1,0 +1,210 @@
+import SwiftUI
+
+struct DetailsScreen : View {
+    
+    let book: Book
+    
+    init(book: Book) {
+        self.book = book
+    }
+    
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .center, spacing: 0) {
+                    BookImageSection()
+                    BookMainDetails(
+                        bookTitle: book.title,
+                        authors: book.authors
+                    )
+                    ExpandableSubjects(subjects: book.subjects)
+                    Summary(summary: book.summary)
+                }
+            }
+            .safeAreaInset(edge: .bottom) {
+                Button {
+                    // Button action
+                } label: {
+                    Text("Read more online")
+                        .font(.headline)
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding()
+                        .background(Color.blue)
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
+                .background(.regularMaterial)
+            }
+            .background(Color(.systemBackground))
+            .navigationTitle("Details")
+            .navigationBarTitleDisplayMode(.large)
+        }
+    }
+}
+
+internal struct BookImageSection : View {
+    
+    var body: some View {
+        VStack(alignment: .center) {
+            HStack {
+                Image(systemName: "book.closed.fill")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 130, height: 200)
+                    .aspectRatio(contentMode: .fill)
+                    .clipShape(RoundedRectangle(cornerRadius: 8))
+            }
+            .background(Color(.systemBackground))
+            .clipShape(RoundedRectangle(cornerRadius: 8))
+        }
+        .frame(maxWidth: .infinity, alignment: .center)
+        .padding(16)
+        .background(Color(.darkGray))
+    }
+}
+
+internal struct BookMainDetails : View {
+    
+    let bookTitle: String
+    let authors: [Author]
+    
+    init(bookTitle: String, authors: [Author]) {
+        self.bookTitle = bookTitle
+        self.authors = authors
+    }
+    
+    var body: some View {
+        VStack(alignment: .leading) {
+            Text(bookTitle)
+                .font(.title2)
+                .bold()
+                .foregroundStyle(.primary)
+            
+            VStack(alignment: .leading) {
+                ForEach(authors, id: \.id) { author in
+                    HStack {
+                        Image(systemName: "book.closed.fill")
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: 32, height: 32)
+                            .aspectRatio(contentMode: .fill)
+                            .clipShape(Circle())
+                        
+                        Text(author.name)
+                            .font(.subheadline)
+                            .foregroundStyle(.primary)
+                    }
+                }
+            }
+            
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding()
+        .background(Color(.systemBackground))
+    }
+}
+
+internal struct ExpandableSubjects: View {
+    let subjects: [String]
+    
+    @State private var isExpanded = false
+    
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            
+            Button {
+                withAnimation(.easeInOut(duration: 0.25)) {
+                    isExpanded.toggle()
+                }
+            } label: {
+                HStack {
+                    Text("Subjects")
+                        .font(.title3)
+                        .bold()
+                        .foregroundStyle(.primary)
+                    
+                    Spacer()
+                    
+                    Image(systemName: "chevron.down")
+                        .foregroundStyle(.secondary)
+                        .rotationEffect(
+                            .degrees(isExpanded ? 180 : 0)
+                        )
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            
+            if isExpanded {
+                ForEach(subjects, id: \.self) { subject in
+                    Text(subject)
+                        .frame(
+                            maxWidth: .infinity,
+                            alignment: .leading
+                        )
+                        .padding(2)
+                }
+                .transition(.opacity.combined(with: .move(edge: .top)))
+            }
+        }
+        .padding()
+        .overlay {
+            RoundedRectangle(cornerRadius: 8)
+                .stroke(Color.gray, lineWidth: 1)
+        }
+        .padding()
+    }
+}
+
+
+internal struct Summary : View {
+    
+    let summary: String
+    
+    init(summary: String) {
+        self.summary = summary
+    }
+    
+    var body: some View {
+        VStack(alignment: .leading) {
+            Text("Summary")
+                .font(.title3)
+                .bold()
+                .foregroundStyle(.primary)
+            
+            Text(summary)
+                .font(.default)
+                .foregroundStyle(.primary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding()
+        .background(Color(.systemBackground))
+    }
+}
+
+#Preview {
+    let book = Book(
+        id: 123,
+        title: "My book title 123",
+        authors: [
+            Author(
+                name: "Author Name 1",
+                birthYear: 1950,
+                deathYear: 2000
+            ),
+            Author(
+                name: "Author Name 2",
+                birthYear: 1950,
+                deathYear: 2000
+            ),
+        ],
+        summary: "Lorem ipsum sit dolor amet. Lorem ipsum sit dolor amet.",
+        subjects: ["Subject", "Subject 2"],
+        languages: [ "EN-GR"],
+        downloadCount: 1000
+    )
+    
+    DetailsScreen(book: book)
+}
