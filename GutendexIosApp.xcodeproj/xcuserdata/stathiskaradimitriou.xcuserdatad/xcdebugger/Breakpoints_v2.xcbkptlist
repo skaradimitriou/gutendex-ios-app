@@ -18,64 +18,6 @@
             endingLineNumber = "20"
             landmarkName = "loadBooks()"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "BB33B837-FF2A-4033-9F09-7CCFC4405882 - f0f5f4559ed18cfb"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(1) suspend resume partial function for closure #1 () async -&gt; () in GutendexIosApp.BooksViewModel.loadBooks() async -&gt; ()"
-                  moduleName = "GutendexIosApp.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/stathiskaradimitriou/Documents/GutendexIosApp/App/UI/Home/HomeViewModel.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "20"
-                  endingLineNumber = "20">
-               </Location>
-               <Location
-                  uuid = "BB33B837-FF2A-4033-9F09-7CCFC4405882 - 1af15fa18b301bbd"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(2) await resume partial function for closure #1 () async -&gt; () in GutendexIosApp.BooksViewModel.loadBooks() async -&gt; ()"
-                  moduleName = "GutendexIosApp.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/stathiskaradimitriou/Documents/GutendexIosApp/App/UI/Home/HomeViewModel.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "20"
-                  endingLineNumber = "20">
-               </Location>
-               <Location
-                  uuid = "BB33B837-FF2A-4033-9F09-7CCFC4405882 - 3ea743483cb848fd"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(3) suspend resume partial function for closure #1 () async -&gt; () in GutendexIosApp.BooksViewModel.loadBooks() async -&gt; ()"
-                  moduleName = "GutendexIosApp.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/stathiskaradimitriou/Documents/GutendexIosApp/App/UI/Home/HomeViewModel.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "20"
-                  endingLineNumber = "20">
-               </Location>
-               <Location
-                  uuid = "BB33B837-FF2A-4033-9F09-7CCFC4405882 - 837f96b28d8beafc"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(4) suspend resume partial function for closure #1 () async -&gt; () in GutendexIosApp.BooksViewModel.loadBooks() async -&gt; ()"
-                  moduleName = "GutendexIosApp.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/stathiskaradimitriou/Documents/GutendexIosApp/App/UI/Home/HomeViewModel.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "20"
-                  endingLineNumber = "20">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -172,36 +114,6 @@
             endingLineNumber = "10"
             landmarkName = "getBooks()"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "3A7A395B-D58D-4B55-A5E1-DBB2F67C052B - 83a38ecb4f37d82"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(3) suspend resume partial function for GutendexIosApp.BookRepositoryImpl.getBooks() async throws -&gt; Swift.Array&lt;GutendexIosApp.Book&gt;"
-                  moduleName = "GutendexIosApp.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/stathiskaradimitriou/Documents/GutendexIosApp/App/Data/Remote/BooksRepositoryImpl.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "10"
-                  endingLineNumber = "10">
-               </Location>
-               <Location
-                  uuid = "3A7A395B-D58D-4B55-A5E1-DBB2F67C052B - b6b2910b9bdfa56e"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 (GutendexIosApp.BookDto) -&gt; GutendexIosApp.Book in GutendexIosApp.BookRepositoryImpl.getBooks() async throws -&gt; Swift.Array&lt;GutendexIosApp.Book&gt;"
-                  moduleName = "GutendexIosApp.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/stathiskaradimitriou/Documents/GutendexIosApp/App/Data/Remote/BooksRepositoryImpl.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "10"
-                  endingLineNumber = "10">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -218,6 +130,38 @@
             endingLineNumber = "9"
             landmarkName = "getBooks()"
             landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "F244B585-2D19-4B88-9300-0EEFDDAE93BB"
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "App/MyApp.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "47"
+            endingLineNumber = "47"
+            landmarkName = "body"
+            landmarkType = "24">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "71BE3DBF-9E3D-4E79-B7AF-6C86EAF23898"
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "App/MyApp.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "26"
+            endingLineNumber = "26"
+            landmarkName = "body"
+            landmarkType = "24">
          </BreakpointContent>
       </BreakpointProxy>
    </Breakpoints>

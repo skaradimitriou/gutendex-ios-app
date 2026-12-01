@@ -26,15 +26,13 @@ internal struct HomeScreenContent: View {
     }
     
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                LazyVStack(spacing: 16) {
-                    ForEach(books) { book in
-                        BookCardView(book: book)
-                    }
+        ScrollView {
+            LazyVStack(spacing: 16) {
+                ForEach(books) { book in
+                    BookCardView(book: book)
                 }
-                .padding()
             }
+            .padding()
             .background(Color(.systemBackground))
             .navigationTitle("Home")
             .navigationBarTitleDisplayMode(.large)
@@ -45,37 +43,44 @@ internal struct HomeScreenContent: View {
 
 internal struct BookCardView: View {
     
+    @Environment(Navigator.self) private var navigator
     let book: Book
     
     var body: some View {
-        VStack(alignment: .leading) {
-            HStack(alignment: .top) {
-                Image(systemName: "book.closed.fill")
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: 90, height: 130)
-                    .aspectRatio(contentMode: .fill)
-                    .clipShape(RoundedRectangle(cornerRadius: 8))
-                
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(book.title)
-                        .font(.title2)
-                        .bold()
-                        .foregroundStyle(.primary)
+        Button {
+            navigator.navigateToScreen(
+                screen: Screen.detail(id: book.id)
+            )
+        } label: {
+            VStack(alignment: .leading) {
+                HStack(alignment: .top) {
+                    Image(systemName: "book.closed.fill")
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: 90, height: 130)
+                        .aspectRatio(contentMode: .fill)
+                        .clipShape(RoundedRectangle(cornerRadius: 8))
                     
-                    Text(book.authors.first?.name ?? "")
-                        .font(.subheadline)
-                        .foregroundStyle(.primary)
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(book.title)
+                            .font(.title2)
+                            .bold()
+                            .foregroundStyle(.primary)
+                        
+                        Text(book.authors.first?.name ?? "")
+                            .font(.subheadline)
+                            .foregroundStyle(.primary)
+                    }
+                    
                 }
-                
+                .font(.caption)
+                .foregroundStyle(.secondary)
             }
-            .font(.caption)
-            .foregroundStyle(.secondary)
-        }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(.secondarySystemBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 16))
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color(.secondarySystemBackground))
+            .clipShape(RoundedRectangle(cornerRadius: 16))
+        }.buttonStyle(.plain)
     }
 }
 

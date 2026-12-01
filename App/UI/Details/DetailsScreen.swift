@@ -9,38 +9,36 @@ struct DetailsScreen : View {
     }
     
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .center, spacing: 0) {
-                    BookImageSection()
-                    BookMainDetails(
-                        bookTitle: book.title,
-                        authors: book.authors
-                    )
-                    ExpandableSubjects(subjects: book.subjects)
-                    Summary(summary: book.summary)
-                }
+        ScrollView {
+            VStack(alignment: .center, spacing: 0) {
+                BookImageSection()
+                BookMainDetails(
+                    bookTitle: book.title,
+                    authors: book.authors
+                )
+                ExpandableSubjects(subjects: book.subjects)
+                Summary(summary: book.summary)
             }
-            .safeAreaInset(edge: .bottom) {
-                Button {
-                    // Button action
-                } label: {
-                    Text("Read more online")
-                        .font(.headline)
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity)
-                        .padding()
-                        .background(Color.blue)
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 12)
-                .background(.regularMaterial)
-            }
-            .background(Color(.systemBackground))
-            .navigationTitle("Details")
-            .navigationBarTitleDisplayMode(.large)
         }
+        .safeAreaInset(edge: .bottom) {
+            Button {
+                // Button action
+            } label: {
+                Text("Read more online")
+                    .font(.headline)
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity)
+                    .padding()
+                    .background(Color.blue)
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .background(.regularMaterial)
+        }
+        .background(Color(.systemBackground))
+        .navigationTitle("Details")
+        .navigationBarTitleDisplayMode(.large)
     }
 }
 
