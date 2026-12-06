@@ -1,3 +1,4 @@
 protocol BookRepository {
-    func getBooks() async throws -> [Book]
+    func getCachedBooks() async throws -> [Book]
+    func refreshBooks() async throws -> [Book]
 }

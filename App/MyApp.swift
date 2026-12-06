@@ -7,7 +7,8 @@ import SwiftUI
     private let booksViewModel: BooksViewModel
     
     init() {
-        let repository = BookRepositoryImpl()
+        let persistence = PersistenceController()
+        let repository = BookRepositoryImpl(container: persistence.container)
         let viewModel = BooksViewModel(
             bookRepository: repository
         )

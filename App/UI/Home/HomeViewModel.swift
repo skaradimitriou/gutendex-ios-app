@@ -17,8 +17,12 @@ final class BooksViewModel: ObservableObject {
     func loadBooks() async {
         Task {
             do {
-                books = try await bookRepository.getBooks()
-                print("Number of books: \(books.count)")
+                books = try await bookRepository.getCachedBooks()
+                print("Number of booksin local db: \(books.count)")
+                
+                // Sync latest from remote & reload cache
+                books = try await bookRepository.refreshBooks()
+                print("Number of books now: \(books.count)")
             } catch {
                 print("Error: \(error)")
             }
