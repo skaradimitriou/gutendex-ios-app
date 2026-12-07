@@ -2,22 +2,20 @@ import SwiftUI
 
 struct DetailsScreen : View {
     
-    let book: Book
+    @State private var viewModel: DetailsViewModel
+    private let bookId: Int
     
-    init(book: Book) {
-        self.book = book
+    init(viewModel: DetailsViewModel, bookId: Int) {
+        _viewModel = State(wrappedValue: viewModel)
+        self.bookId = bookId
     }
     
     var body: some View {
         ScrollView {
-            VStack(alignment: .center, spacing: 0) {
-                BookImageSection()
-                BookMainDetails(
-                    bookTitle: book.title,
-                    authors: book.authors
-                )
-                ExpandableSubjects(subjects: book.subjects)
-                Summary(summary: book.summary)
+            if let book = viewModel.book {
+                DetailsScreenContent(book: book)
+            } else {
+                // Handle UI later on
             }
         }
         .safeAreaInset(edge: .bottom) {
@@ -39,6 +37,30 @@ struct DetailsScreen : View {
         .background(Color(.systemBackground))
         .navigationTitle("Details")
         .navigationBarTitleDisplayMode(.large)
+        .task {
+            await viewModel.getBookById(id: bookId)
+        }
+    }
+}
+
+internal struct DetailsScreenContent : View {
+    
+    private let book : Book
+    
+    init(book: Book) {
+        self.book = book
+    }
+    
+    var body: some View {
+        VStack(alignment: .center, spacing: 0) {
+            BookImageSection()
+            BookMainDetails(
+                bookTitle: book.title,
+                authors: book.authors
+            )
+            ExpandableSubjects(subjects: book.subjects)
+            Summary(summary: book.summary)
+        }
     }
 }
 
@@ -204,5 +226,5 @@ internal struct Summary : View {
         downloadCount: 1000
     )
     
-    DetailsScreen(book: book)
+    DetailsScreenContent(book: book)
 }

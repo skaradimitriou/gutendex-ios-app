@@ -5,6 +5,7 @@ import SwiftUI
     @State private var router = Navigator()
     
     private let booksViewModel: BooksViewModel
+    private let detailsViewModel: DetailsViewModel
     
     init() {
         let persistence = PersistenceController()
@@ -13,7 +14,12 @@ import SwiftUI
             bookRepository: repository
         )
         
+        let detailsViewModel = DetailsViewModel(
+            bookRepository: repository
+        )
+        
         self.booksViewModel = viewModel
+        self.detailsViewModel = detailsViewModel
     }
     
     var body: some Scene {
@@ -23,29 +29,7 @@ import SwiftUI
                     .navigationDestination(for: Screen.self) { screen in
                         switch screen {
                         case .detail(let id):
-                            //FIXME:  temp book to test navigation
-                            let book = Book(
-                                id: id,
-                                title: "My books awesome title",
-                                authors: [
-                                    Author(
-                                        name: "Author Name 1",
-                                        birthYear: 1950,
-                                        deathYear: 2000
-                                    ),
-                                    Author(
-                                        name: "Author Name 2",
-                                        birthYear: 1950,
-                                        deathYear: 2000
-                                    ),
-                                ],
-                                summary: "Lorem ipsum sit dolor amet. Lorem ipsum sit dolor amet.",
-                                subjects: ["Subject", "Subject 2"],
-                                languages: [ "EN-GR"],
-                                downloadCount: 1000
-                            )
-                            
-                            DetailsScreen(book: book)
+                            DetailsScreen(viewModel: detailsViewModel, bookId: id)
                         }
                     }
             }.environment(router)

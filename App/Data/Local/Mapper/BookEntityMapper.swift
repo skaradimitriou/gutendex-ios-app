@@ -16,6 +16,7 @@ internal enum BookEntityMapper {
     nonisolated static func toEntity(_ book: Book, in context: NSManagedObjectContext) -> BookEntity {
         let entity = BookEntity(context: context)
         entity.id = Int32(book.id)
+        
         entity.title = book.title
         
         let authorEntities = book.authors.map { author in
@@ -44,7 +45,7 @@ internal enum BookEntityMapper {
         )
     }
     
-    static func toBook(_ entity: BookEntity) -> Book? {
+    static func toBook(entity: BookEntity) -> Book? {
         guard let title = entity.title,
               let summary = entity.summary else {
             return nil
@@ -58,7 +59,7 @@ internal enum BookEntityMapper {
         let languages = entity.languages as? [String] ?? []
         
         return Book(
-            id: Int(bitPattern: entity.id),
+            id: Int(entity.id),
             title: title,
             authors: authors,
             summary: summary,

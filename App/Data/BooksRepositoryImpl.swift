@@ -10,6 +10,7 @@ final class BookRepositoryImpl: BookRepository {
         container: NSPersistentContainer,
     ) {
         self.container = container
+        self.container.viewContext.automaticallyMergesChangesFromParent = true
     }
     
     func getCachedBooks() async throws -> [Book] {
@@ -54,6 +55,20 @@ final class BookRepositoryImpl: BookRepository {
             if backgroundContext.hasChanges {
                 try backgroundContext.save()
             }
+        }
+    }
+    
+    func getBookById(id: Int) async throws -> Book? {
+        let context = container.viewContext
+        return try await context.perform {
+            let request: NSFetchRequest<BookEntity> = BookEntity.fetchRequest()
+            request.predicate = NSPredicate(format: "id == %@", NSNumber(value: id))
+            
+            guard let entity = try context.fetch(request).first else {
+                return nil
+            }
+            
+            return BookEntityMapper.toBook(entity: entity)
         }
     }
 }

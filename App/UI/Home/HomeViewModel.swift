@@ -5,7 +5,6 @@ import Combine
 @MainActor
 final class BooksViewModel: ObservableObject {
     
-    
     @Published var books: [Book] = []
     
     private let bookRepository: BookRepository
