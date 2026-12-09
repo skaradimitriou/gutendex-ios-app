@@ -158,6 +158,7 @@ internal struct ExpandableSubjects: View {
             .buttonStyle(.plain)
             
             if isExpanded {
+                Divider()
                 ForEach(subjects, id: \.self) { subject in
                     Text(subject)
                         .frame(
