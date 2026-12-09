@@ -2,10 +2,10 @@ import SwiftUI
 
 struct HomeScreen : View {
     
-    @StateObject private var viewModel: BooksViewModel
+    @State private var viewModel: BooksViewModel
     
     init(viewModel: BooksViewModel) {
-        _viewModel = StateObject(wrappedValue: viewModel)
+        _viewModel = State(wrappedValue: viewModel)
     }
     
     var body: some View {

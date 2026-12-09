@@ -14,13 +14,11 @@ final class DetailsViewModel {
     }
     
     func getBookById(id: Int) async {
-        Task {
-            do {
-                let fetchedBook = try await bookRepository.getBookById(id: id)
-                book = fetchedBook
-            } catch {
-                print("Error: \(error)")
-            }
+        do {
+            let fetchedBook = try await bookRepository.getBookById(id: id)
+            book = fetchedBook
+        } catch {
+            print("Error: \(error)")
         }
     }
 }

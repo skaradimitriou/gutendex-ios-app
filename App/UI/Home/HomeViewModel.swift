@@ -3,9 +3,10 @@ import Combine
 
 
 @MainActor
+@Observable
 final class BooksViewModel: ObservableObject {
     
-    @Published var books: [Book] = []
+    var books: [Book] = []
     
     private let bookRepository: BookRepository
     
@@ -14,17 +15,15 @@ final class BooksViewModel: ObservableObject {
     }
     
     func loadBooks() async {
-        Task {
-            do {
-                books = try await bookRepository.getCachedBooks()
-                print("Number of booksin local db: \(books.count)")
-                
-                // Sync latest from remote & reload cache
-                books = try await bookRepository.refreshBooks()
-                print("Number of books now: \(books.count)")
-            } catch {
-                print("Error: \(error)")
-            }
+        do {
+            books = try await bookRepository.getCachedBooks()
+            print("Number of booksin local db: \(books.count)")
+            
+            // Sync latest from remote & reload cache
+            books = try await bookRepository.refreshBooks()
+            print("Number of books now: \(books.count)")
+        } catch {
+            print("Error: \(error)")
         }
     }
 }
