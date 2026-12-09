@@ -54,7 +54,7 @@ internal struct BookCardView: View {
         } label: {
             VStack(alignment: .leading) {
                 HStack(alignment: .top) {
-                    Image(systemName: "book.closed.fill")
+                    Image("BookPlaceholderImage")
                         .resizable()
                         .scaledToFill()
                         .frame(width: 90, height: 130)

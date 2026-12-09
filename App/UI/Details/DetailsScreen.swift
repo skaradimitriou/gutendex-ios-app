@@ -69,7 +69,7 @@ internal struct BookImageSection : View {
     var body: some View {
         VStack(alignment: .center) {
             HStack {
-                Image(systemName: "book.closed.fill")
+                Image("BookPlaceholderImage")
                     .resizable()
                     .scaledToFill()
                     .frame(width: 130, height: 200)
