@@ -54,12 +54,8 @@ internal struct BookCardView: View {
         } label: {
             VStack(alignment: .leading) {
                 HStack(alignment: .top) {
-                    Image("BookPlaceholderImage")
-                        .resizable()
-                        .scaledToFill()
+                    BookCoverImage(url: URL(string: book.imageUrl))
                         .frame(width: 90, height: 130)
-                        .aspectRatio(contentMode: .fill)
-                        .clipShape(RoundedRectangle(cornerRadius: 8))
                     
                     VStack(alignment: .leading, spacing: 8) {
                         Text(book.title)
@@ -99,7 +95,9 @@ internal struct BookCardView: View {
             summary: "Lorem ipsum sit dolor amet.",
             subjects: ["Subject"],
             languages: [ "EN-GR"],
-            downloadCount: 1000
+            downloadCount: 1000,
+            imageUrl: "imageUrl",
+            openUrl: "openUrl"
         )
     ]
     

@@ -7,4 +7,6 @@ struct Book : Identifiable {
     let subjects: [String]
     let languages: [String]
     let downloadCount: Int
+    let imageUrl: String
+    let openUrl: String
 }

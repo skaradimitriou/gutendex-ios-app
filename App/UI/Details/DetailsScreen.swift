@@ -2,6 +2,8 @@ import SwiftUI
 
 struct DetailsScreen : View {
     
+    @Environment(\.openURL) private var openURL
+    
     @State private var viewModel: DetailsViewModel
     private let bookId: Int
     
@@ -20,7 +22,9 @@ struct DetailsScreen : View {
         }
         .safeAreaInset(edge: .bottom) {
             Button {
-                // Button action
+                if let book = viewModel.book, let url = URL(string: book.openUrl) {
+                    openURL(url)
+                }
             } label: {
                 Text("Read more online")
                     .font(.headline)
@@ -53,7 +57,7 @@ internal struct DetailsScreenContent : View {
     
     var body: some View {
         VStack(alignment: .center, spacing: 0) {
-            BookImageSection()
+            BookImageSection(imageUrl: book.imageUrl)
             BookMainDetails(
                 bookTitle: book.title,
                 authors: book.authors
@@ -66,15 +70,17 @@ internal struct DetailsScreenContent : View {
 
 internal struct BookImageSection : View {
     
+    private let imageUrl: String
+    
+    init(imageUrl: String) {
+        self.imageUrl = imageUrl
+    }
+    
     var body: some View {
         VStack(alignment: .center) {
             HStack {
-                Image("BookPlaceholderImage")
-                    .resizable()
-                    .scaledToFill()
+                BookCoverImage(url: URL(string: imageUrl))
                     .frame(width: 130, height: 200)
-                    .aspectRatio(contentMode: .fill)
-                    .clipShape(RoundedRectangle(cornerRadius: 8))
             }
             .background(Color(.systemBackground))
             .clipShape(RoundedRectangle(cornerRadius: 8))
@@ -224,7 +230,9 @@ internal struct Summary : View {
         summary: "Lorem ipsum sit dolor amet. Lorem ipsum sit dolor amet.",
         subjects: ["Subject", "Subject 2"],
         languages: [ "EN-GR"],
-        downloadCount: 1000
+        downloadCount: 1000,
+        imageUrl: "imageUrl",
+        openUrl: "openUrl"
     )
     
     DetailsScreenContent(book: book)

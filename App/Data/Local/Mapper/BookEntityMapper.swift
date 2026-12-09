@@ -28,6 +28,8 @@ internal enum BookEntityMapper {
         entity.subjects = book.subjects as NSArray
         entity.languages = book.languages as NSArray
         entity.downloadCount = Int32(book.downloadCount)
+        entity.imageUrl = book.imageUrl
+        entity.openUrl = book.openUrl
         return entity
     }
     
@@ -47,7 +49,9 @@ internal enum BookEntityMapper {
     
     static func toBook(entity: BookEntity) -> Book? {
         guard let title = entity.title,
-              let summary = entity.summary else {
+              let summary = entity.summary,
+              let imageUrl = entity.imageUrl,
+              let openUrl = entity.openUrl else {
             return nil
         }
         
@@ -65,7 +69,9 @@ internal enum BookEntityMapper {
             summary: summary,
             subjects: subjects,
             languages: languages,
-            downloadCount: Int(entity.downloadCount)
+            downloadCount: Int(entity.downloadCount),
+            imageUrl: imageUrl,
+            openUrl: openUrl
         )
     }
 }

@@ -6,6 +6,7 @@ struct BookDto : Decodable {
     let summaries: [String]
     let subjects: [String]
     let languages: [String]
+    let formats : FormatsDto
     let downloadCount: Int
     
     enum CodingKeys: String, CodingKey {
@@ -15,6 +16,7 @@ struct BookDto : Decodable {
         case summaries
         case subjects
         case languages
+        case formats
         case downloadCount = "download_count"
     }
 }

@@ -8,7 +8,9 @@ extension BookDto {
             summary: summaries.joined(separator: ", "),
             subjects: subjects,
             languages: languages,
-            downloadCount: downloadCount
+            downloadCount: downloadCount,
+            imageUrl: formats.imageUrl,
+            openUrl: formats.textHtml
         )
     }
 }
