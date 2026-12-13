@@ -6,7 +6,7 @@ import Combine
 @Observable
 final class BooksViewModel: ObservableObject {
     
-    var books: [Book] = []
+    var state: HomeUiState = HomeUiState.loading
     
     private let bookRepository: BookRepository
     
@@ -16,13 +16,17 @@ final class BooksViewModel: ObservableObject {
     
     func loadBooks() async {
         do {
-            books = try await bookRepository.getCachedBooks()
-            print("Number of booksin local db: \(books.count)")
+            let cachedBooks = try await bookRepository.getCachedBooks()
+            
+            state = HomeUiState.content(books: cachedBooks)
+            print("Number of booksin local db: \(cachedBooks.count)")
             
             // Sync latest from remote & reload cache
-            books = try await bookRepository.refreshBooks()
-            print("Number of books now: \(books.count)")
+            let refreshedBooks = try await bookRepository.refreshBooks()
+            state = HomeUiState.content(books: refreshedBooks)
+            print("Number of books now: \(refreshedBooks.count)")
         } catch {
+            state = HomeUiState.error
             print("Error: \(error)")
         }
     }

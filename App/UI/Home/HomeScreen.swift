@@ -9,34 +9,45 @@ struct HomeScreen : View {
     }
     
     var body: some View {
-        
-        HomeScreenContent(books: viewModel.books)
+        HomeScreenContent(state: viewModel.state)
             .task {
                 await viewModel.loadBooks()
             }
     }
 }
 
+
+
 internal struct HomeScreenContent: View {
     
-    let books : [Book]
+    let state : HomeUiState
     
-    init(books: [Book]) {
-        self.books = books
+    init(state : HomeUiState) {
+        self.state = state
     }
     
     var body: some View {
         ScrollView {
-            LazyVStack(spacing: 16) {
-                ForEach(books) { book in
-                    BookCardView(book: book)
+            switch(state){
+            case .loading:
+                ProgressView("Loading books")
+            case .content(let books):
+                LazyVStack(spacing: 16) {
+                    ForEach(books) { book in
+                        BookCardView(book: book)
+                    }
                 }
+            case .error:
+                GenericErrorScreen(
+                    title: "Something went wrong",
+                    description: "Try again later"
+                )
             }
-            .padding()
-            .background(Color(.systemBackground))
-            .navigationTitle("Home")
-            .navigationBarTitleDisplayMode(.large)
         }
+        .padding()
+        .background(Color(.systemBackground))
+        .navigationTitle("Home")
+        .navigationBarTitleDisplayMode(.large)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
@@ -101,5 +112,6 @@ internal struct BookCardView: View {
         )
     ]
     
-    HomeScreenContent(books: books)
+    let state = HomeUiState.content(books: books)
+    HomeScreenContent(state: state)
 }
