@@ -36,7 +36,10 @@ internal struct DetailsScreenContent : View {
             case .content(let book):
                 BookDetailsScreen(book: book)
             case .error:
-                Text("error")
+                GenericErrorScreen(
+                    title: "Something went wrong",
+                    description: "Try again later"
+                )
             }
         }
         .safeAreaInset(edge: .bottom) {
