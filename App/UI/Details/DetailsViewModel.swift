@@ -5,7 +5,7 @@ import Observation
 @Observable
 final class DetailsViewModel {
     
-    var book: Book?
+    var state : DetailsUiState = DetailsUiState.loading
     
     private let bookRepository: BookRepository
     
@@ -15,10 +15,13 @@ final class DetailsViewModel {
     
     func getBookById(id: Int) async {
         do {
-            let fetchedBook = try await bookRepository.getBookById(id: id)
-            book = fetchedBook
+            guard let book = try await bookRepository.getBookById(id: id) else {
+                state = DetailsUiState.error
+                return
+            }
+            state = DetailsUiState.content(book: book)
         } catch {
-            print("Error: \(error)")
+            state = DetailsUiState.error
         }
     }
 }

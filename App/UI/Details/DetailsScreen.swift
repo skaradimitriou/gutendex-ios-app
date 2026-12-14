@@ -2,8 +2,6 @@ import SwiftUI
 
 struct DetailsScreen : View {
     
-    @Environment(\.openURL) private var openURL
-    
     @State private var viewModel: DetailsViewModel
     private let bookId: Int
     
@@ -13,41 +11,59 @@ struct DetailsScreen : View {
     }
     
     var body: some View {
-        ScrollView {
-            if let book = viewModel.book {
-                DetailsScreenContent(book: book)
-            } else {
-                // Handle UI later on
+        DetailsScreenContent(state: viewModel.state)
+            .task {
+                await viewModel.getBookById(id: bookId)
             }
-        }
-        .safeAreaInset(edge: .bottom) {
-            Button {
-                if let book = viewModel.book, let url = URL(string: book.openUrl) {
-                    openURL(url)
-                }
-            } label: {
-                Text("Read more online")
-                    .font(.headline)
-                    .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity)
-                    .padding()
-                    .background(Color.blue)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
-            }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
-            .background(.regularMaterial)
-        }
-        .background(Color(.systemBackground))
-        .navigationTitle("Details")
-        .navigationBarTitleDisplayMode(.large)
-        .task {
-            await viewModel.getBookById(id: bookId)
-        }
     }
 }
 
 internal struct DetailsScreenContent : View {
+    
+    @Environment(\.openURL) private var openURL
+    
+    let state : DetailsUiState
+    
+    init(state: DetailsUiState) {
+        self.state = state
+    }
+    
+    var body: some View {
+        ScrollView {
+            switch(state){
+            case .loading:
+                Text("loading")
+            case .content(let book):
+                BookDetailsScreen(book: book)
+            case .error:
+                Text("error")
+            }
+        }
+        .safeAreaInset(edge: .bottom) {
+            if case .content(let book) = state, let url = URL(string: book.openUrl) {
+                Button {
+                    openURL(url)
+                } label: {
+                    Text("Read more online")
+                        .font(.headline)
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding()
+                        .background(Color.blue)
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
+                .background(.regularMaterial)
+            }
+        }
+        .background(Color(.systemBackground))
+        .navigationTitle("Details")
+        .navigationBarTitleDisplayMode(.large)
+    }
+}
+
+internal struct BookDetailsScreen : View {
     
     private let book : Book
     
@@ -235,5 +251,6 @@ internal struct Summary : View {
         openUrl: "openUrl"
     )
     
-    DetailsScreenContent(book: book)
+    let contentState = DetailsUiState.content(book: book)
+    DetailsScreenContent(state: contentState)
 }
