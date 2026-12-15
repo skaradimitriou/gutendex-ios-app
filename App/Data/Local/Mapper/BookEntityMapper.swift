@@ -8,7 +8,10 @@ internal enum BookEntityMapper {
         in context: NSManagedObjectContext
     ) -> AuthorEntity {
         let entity = AuthorEntity(context: context)
+        entity.id = author.id
         entity.name = author.name
+        entity.birthYear = Int32(author.birthYear)
+        entity.deathYear = Int32(author.deathYear)
         return entity
     }
     
