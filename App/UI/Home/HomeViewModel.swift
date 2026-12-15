@@ -16,8 +16,7 @@ final class BooksViewModel: ObservableObject {
     
     func loadBooks() async {
         do {
-            let cachedBooks = try await bookRepository.getCachedBooks()
-            
+            let cachedBooks = try await bookRepository.getCachedBooks() 
             state = HomeUiState.content(books: cachedBooks)
             print("Number of booksin local db: \(cachedBooks.count)")
             

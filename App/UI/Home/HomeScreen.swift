@@ -30,13 +30,9 @@ internal struct HomeScreenContent: View {
         ScrollView {
             switch(state){
             case .loading:
-                ProgressView("Loading books")
+                ShimmerBookListView()
             case .content(let books):
-                LazyVStack(spacing: 16) {
-                    ForEach(books) { book in
-                        BookCardView(book: book)
-                    }
-                }
+                BookListView(books: books)
             case .error:
                 GenericErrorScreen(
                     title: "Something went wrong",
@@ -49,45 +45,6 @@ internal struct HomeScreenContent: View {
         .navigationTitle("Home")
         .navigationBarTitleDisplayMode(.large)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-    }
-}
-
-internal struct BookCardView: View {
-    
-    @Environment(Navigator.self) private var navigator
-    let book: Book
-    
-    var body: some View {
-        Button {
-            navigator.navigateToScreen(
-                screen: Screen.detail(id: book.id)
-            )
-        } label: {
-            VStack(alignment: .leading) {
-                HStack(alignment: .top) {
-                    BookCoverImage(url: URL(string: book.imageUrl))
-                        .frame(width: 90, height: 130)
-                    
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(book.title)
-                            .font(.title2)
-                            .bold()
-                            .foregroundStyle(.primary)
-                        
-                        Text(book.authors.first?.name ?? "")
-                            .font(.subheadline)
-                            .foregroundStyle(.primary)
-                    }
-                    
-                }
-                .font(.caption)
-                .foregroundStyle(.secondary)
-            }
-            .padding(16)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color(.secondarySystemBackground))
-            .clipShape(RoundedRectangle(cornerRadius: 16))
-        }.buttonStyle(.plain)
     }
 }
 
