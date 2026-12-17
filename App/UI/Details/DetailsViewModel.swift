@@ -15,6 +15,7 @@ final class DetailsViewModel {
     
     func getBookById(id: Int) async {
         do {
+            state = DetailsUiState.loading
             guard let book = try await bookRepository.getBookById(id: id) else {
                 state = DetailsUiState.error
                 return
