@@ -32,7 +32,7 @@ internal struct DetailsScreenContent : View {
         ScrollView {
             switch(state){
             case .loading:
-                Text("loading")
+                DetailsShimmerLoading()
             case .content(let book):
                 BookDetailsScreen(book: book)
             case .error:
