@@ -1,4 +1,4 @@
-struct Book : Identifiable {
+struct Book : Identifiable, Equatable {
     
     let id: Int
     let title: String

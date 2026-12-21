@@ -1,6 +1,9 @@
 import Foundation
 
-struct Author: Identifiable {
+let invalidAuthorYear = -1
+
+struct Author: Identifiable, Equatable {
+    
     let id: UUID
     let name: String
     let birthYear: Int

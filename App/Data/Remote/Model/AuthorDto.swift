@@ -1,8 +1,8 @@
 struct AuthorDto: Decodable {
     
     let name: String
-    let birthYear: Int
-    let deathYear: Int
+    let birthYear: Int?
+    let deathYear: Int?
     
     enum CodingKeys: String, CodingKey {
         case name
