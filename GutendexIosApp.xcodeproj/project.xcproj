@@ -17,6 +17,12 @@
       "version": {
         "up-to-next-major-version": "3.7.1",
       },
+    }, {
+      "kind": "remote",
+      "repository": "https://github.com/pointfreeco/swift-snapshot-testing",
+      "version": {
+        "up-to-next-major-version": "1.19.7",
+      },
     },
   ],
   "files": [
@@ -90,12 +96,22 @@
       "product-type": "bundle.unit-test",
       "test-host-target": "GutendexIosApp",
       "dependencies": [
+        { "kind": "package", "package": "swift-snapshot-testing", "product-name": "InlineSnapshotTesting" },
+        { "kind": "package", "package": "swift-snapshot-testing", "product-name": "SnapshotTesting" },
+        { "kind": "package", "package": "swift-snapshot-testing", "product-name": "SnapshotTestingCustomDump" },
         "GutendexIosApp",
       ],
       "build-phases": [
         "compile-sources",
         "frameworks",
         "resources",
+      ],
+      "package-product-members": [
+        {
+          "package": "swift-snapshot-testing",
+          "product-name": "SnapshotTesting",
+          "build-phase": { "build-phase": "frameworks" },
+        },
       ],
       "build-settings": {
         "BUNDLE_LOADER": "$(TEST_HOST)",
