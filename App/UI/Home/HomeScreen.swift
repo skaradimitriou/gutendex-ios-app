@@ -45,6 +45,7 @@ internal struct HomeScreenContent: View {
         .navigationTitle("Home")
         .navigationBarTitleDisplayMode(.large)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .scrollIndicators(.hidden)
     }
 }
 

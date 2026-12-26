@@ -63,6 +63,7 @@ internal struct DetailsScreenContent : View {
         .background(Color(.systemBackground))
         .navigationTitle("Details")
         .navigationBarTitleDisplayMode(.large)
+        .scrollIndicators(.hidden)
     }
 }
 
@@ -130,7 +131,7 @@ internal struct BookMainDetails : View {
             VStack(alignment: .leading) {
                 ForEach(authors, id: \.id) { author in
                     HStack {
-                        Image(systemName: "book.closed.fill")
+                        Image("PlaceholderImage")
                             .resizable()
                             .scaledToFill()
                             .frame(width: 32, height: 32)
