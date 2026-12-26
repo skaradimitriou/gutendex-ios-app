@@ -1,12 +1,9 @@
 import SwiftUI
+import FactoryKit
 
 struct HomeScreen : View {
     
-    @State private var viewModel: BooksViewModel
-    
-    init(viewModel: BooksViewModel) {
-        _viewModel = State(wrappedValue: viewModel)
-    }
+    @InjectedObservable(\.booksViewModel) private var viewModel 
     
     var body: some View {
         HomeScreenContent(state: viewModel.state)

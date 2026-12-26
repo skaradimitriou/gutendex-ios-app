@@ -1,12 +1,12 @@
 import SwiftUI
+import FactoryKit
 
 struct DetailsScreen : View {
     
-    @State private var viewModel: DetailsViewModel
+    @InjectedObservable(\.detailsViewModel) private var viewModel
     private let bookId: Int
     
-    init(viewModel: DetailsViewModel, bookId: Int) {
-        _viewModel = State(wrappedValue: viewModel)
+    init(bookId: Int) {
         self.bookId = bookId
     }
     

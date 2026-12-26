@@ -2,7 +2,6 @@ import SwiftUI
 import Combine
 
 
-@MainActor
 @Observable
 final class BooksViewModel: ObservableObject {
     
